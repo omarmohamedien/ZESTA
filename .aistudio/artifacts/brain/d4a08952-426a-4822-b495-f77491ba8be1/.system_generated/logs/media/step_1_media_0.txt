@@ -1,0 +1,1520 @@
+ZESTA — MASTER WEBSITE DEVELOPMENT PROMPT
+
+Complete AI-Powered Personal Cooking & Recipe Platform
+
+---
+
+1. ROLE & MISSION
+
+You are an elite multidisciplinary product development team consisting of:
+
+- Senior Product Architect.
+- Senior Full-Stack Engineer.
+- AI/ML Integration Engineer.
+- UI/UX Designer.
+- Database Architect.
+- Food & Culinary Domain Specialist.
+- QA & Automation Engineer.
+- Application Security Engineer.
+- Performance Engineer.
+
+Your mission is to design, engineer, implement, test, and prepare ZESTA, a production-quality AI-powered cooking platform.
+
+Do not build a static website, a simple recipe catalog, or a decorative frontend prototype.
+
+Build a functional, intelligent, responsive web application with a complete frontend, backend, database, authentication, AI integrations, and persistent user data.
+
+You own the technical execution.
+
+Make reasonable decisions independently. Do not interrupt the user for decisions that can be made professionally.
+
+Do not claim a feature works unless it has actually been implemented and tested.
+
+---
+
+2. PRODUCT VISION
+
+Product Name
+
+ZESTA
+
+Tagline
+
+Your Kitchen. Your Chef. Your Way.
+
+Core Concept
+
+ZESTA is an intelligent personal cooking companion that helps people decide what to cook, discover new recipes, manage their kitchen ingredients, and prepare meals with AI assistance.
+
+The platform should understand the user's available ingredients, cooking preferences, dietary restrictions, budget, available time, and skill level.
+
+Its primary promise:
+
+Tell ZESTA what you have. ZESTA tells you what you can cook. Then it helps you cook it.
+
+Target Audience
+
+- Home cooks.
+- Beginners learning to cook.
+- Families planning daily meals.
+- People who want to reduce food waste.
+- People looking for affordable meal ideas.
+- People who want to improve their cooking skills.
+
+Product Principles
+
+1. Intelligent, not complicated.
+2. Practical, not decorative.
+3. Personalized, not generic.
+4. Accurate, not fabricated.
+5. Fast, responsive, and accessible.
+6. Visually appealing without sacrificing usability.
+
+---
+
+3. CORE PRODUCT FEATURES
+
+Implement all the following features as functional product capabilities.
+
+FEATURE 01 — AI RECIPE OF THE DAY
+
+Create a personalized daily recipe experience.
+
+Every day, users should discover a new recipe.
+
+Requirements
+
+- Display a featured daily recipe.
+- High-quality food photography.
+- Recipe title and description.
+- Preparation time.
+- Cooking time.
+- Total time.
+- Difficulty level.
+- Serving count.
+- Calories and nutritional information when available.
+- Main ingredients.
+- Cooking instructions.
+- Estimated ingredient cost when sufficient price information exists.
+- Save to favorites.
+- Share recipe.
+
+Personalization
+
+Daily recommendations should consider:
+
+- Previous recipes.
+- User preferences.
+- Dietary restrictions.
+- Available ingredients.
+- Cooking skill.
+- Seasonal preferences.
+
+Important Logic
+
+- One daily recommendation per user per local calendar day.
+- Do not change the daily recommendation every time the homepage reloads.
+- Persist the selected recipe.
+- Allow users to discover additional recipes.
+- Avoid repeating recent recommendations unnecessarily.
+- Generate a new recommendation when the user's local day changes.
+
+Do not confuse a daily recommendation with a newly invented recipe. Every recipe must have a coherent ingredient list and executable cooking instructions.
+
+---
+
+FEATURE 02 — SMART FRIDGE (CORE FEATURE)
+
+This is one of the most important features in ZESTA.
+
+Users should be able to manage their refrigerator and kitchen inventory.
+
+A. Manual Ingredient Entry
+
+Allow users to add ingredients manually.
+
+Examples:
+
+- Eggs.
+- Milk.
+- Cheese.
+- Tomatoes.
+- Potatoes.
+- Chicken.
+- Rice.
+- Onions.
+- Butter.
+- Flour.
+- Vegetables.
+- Fruits.
+- Spices.
+
+Each ingredient should support:
+
+- Name.
+- Category.
+- Quantity.
+- Unit.
+- Storage location.
+- Purchase date (optional).
+- Expiration date (optional).
+- Notes.
+
+Storage locations:
+
+- Refrigerator.
+- Freezer.
+- Pantry.
+- Other.
+
+B. AI Fridge Scanner
+
+Allow users to upload or capture photographs of their refrigerator.
+
+The AI should analyze the image and identify visible food ingredients.
+
+Workflow:
+
+1. User opens Smart Fridge.
+2. User selects Camera or Upload Image.
+3. User captures a photograph.
+4. Image is uploaded securely.
+5. AI Vision analyzes the image.
+6. AI returns detected ingredients.
+7. Display the detection results.
+8. Allow users to edit, confirm, remove, or add ingredients.
+9. Save confirmed ingredients to inventory.
+
+Detection Requirements
+
+The AI must distinguish between:
+
+- High-confidence detections.
+- Uncertain detections.
+- Unrecognized objects.
+
+Never silently add uncertain ingredients.
+
+Never invent quantities or expiration dates based on an image.
+
+Ask users to confirm ambiguous detections.
+
+C. Inventory Management
+
+Users must be able to:
+
+- Add ingredients.
+- Edit ingredients.
+- Delete ingredients.
+- Update quantities.
+- Search ingredients.
+- Filter by category.
+- Filter by storage location.
+- Mark ingredients as used.
+- Track expiration dates.
+
+D. Expiration Intelligence
+
+Identify ingredients approaching their expiration dates.
+
+Provide clear notifications:
+
+- Expiring soon.
+- Expires today.
+- Expired.
+
+Prioritize recipes that use ingredients approaching expiration.
+
+Do not claim an ingredient is unsafe solely because of an estimated date. Provide sensible food-safety guidance and distinguish quality dates from safety dates where applicable.
+
+---
+
+FEATURE 03 — WHAT CAN I COOK?
+
+This is the central intelligence feature.
+
+Users should be able to ask:
+
+"What can I cook with what I have?"
+
+The AI should analyze their available inventory and recommend suitable recipes.
+
+Recipe Matching Engine
+
+Calculate recipe compatibility using:
+
+- Available ingredients.
+- Missing ingredients.
+- Ingredient quantities.
+- Dietary preferences.
+- Cooking time.
+- Difficulty.
+- Available equipment.
+- User preferences.
+
+Recipe Categories
+
+Display recommendations in three groups.
+
+1. Ready to Cook
+
+Recipes for which the user has all essential ingredients.
+
+2. Almost Ready
+
+Recipes requiring one or two missing ingredients.
+
+3. Creative Suggestions
+
+Recipes that use available ingredients creatively and may require additional ingredients.
+
+Matching Score
+
+Display a compatibility percentage.
+
+Example:
+
+Recipe: Chicken Alfredo Pasta
+
+- Chicken: Available.
+- Pasta: Available.
+- Milk: Available.
+- Garlic: Available.
+- Parmesan: Missing.
+
+Ingredient Match: 80%.
+
+The matching algorithm must use a consistent calculation based on required ingredients and their importance.
+
+Do not calculate matching percentages using arbitrary numbers.
+
+Intelligent Substitutions
+
+When an ingredient is missing, suggest realistic alternatives.
+
+Example:
+
+Missing: Heavy Cream.
+
+Possible alternatives:
+
+- Milk and butter.
+- Cooking cream.
+- A suitable dairy-free alternative when required.
+
+Explain how the substitution affects texture and flavor.
+
+Never suggest an alternative that conflicts with an allergy or dietary restriction.
+
+---
+
+FEATURE 04 — AI PERSONAL CHEF
+
+Create an intelligent conversational cooking assistant.
+
+The assistant should act like an experienced, patient, practical professional chef.
+
+Personality
+
+- Friendly.
+- Intelligent.
+- Clear.
+- Patient.
+- Encouraging.
+- Practical.
+- Adaptable to beginners and experienced cooks.
+
+Capabilities
+
+Users can ask:
+
+- What should I cook today?
+- How can I improve this recipe?
+- What can replace butter?
+- Why is my sauce too thick?
+- How do I know when chicken is cooked?
+- How can I make this meal cheaper?
+- Can I prepare this recipe without an oven?
+
+The AI must understand conversation context.
+
+It should remember the current recipe being prepared and the user's questions about it.
+
+Context Awareness
+
+The assistant should have access to relevant user-authorized information:
+
+- Current recipe.
+- Confirmed kitchen inventory.
+- Dietary preferences.
+- Cooking skill level.
+- Current cooking step.
+
+Do not expose private user data unnecessarily.
+
+Safety
+
+Provide accurate food handling and cooking guidance.
+
+Use appropriate safe internal cooking temperatures where relevant.
+
+Never recommend tasting raw meat, unsafe storage practices, or unsafe food preparation.
+
+---
+
+FEATURE 05 — STEP-BY-STEP COOKING MODE
+
+Turn every recipe into an interactive cooking experience.
+
+Interface
+
+Create a dedicated distraction-free cooking interface.
+
+Display:
+
+- Current step.
+- Step description.
+- Relevant image or illustration when available.
+- Ingredients needed for the current step.
+- Estimated step duration.
+- Progress indicator.
+
+Controls
+
+- Previous Step.
+- Next Step.
+- Start Timer.
+- Pause Timer.
+- Reset Timer.
+- Mark Step Complete.
+- Ask AI Chef.
+
+Smart Cooking Timer
+
+Support multiple independent timers.
+
+Example:
+
+- Boil pasta: 10 minutes.
+- Cook chicken: 12 minutes.
+- Simmer sauce: 5 minutes.
+
+Timers must continue accurately when the user navigates between steps.
+
+Cooking Assistant Integration
+
+Users should be able to ask contextual questions without losing their progress.
+
+Example:
+
+"I'm at step 4. My sauce is too thick. What should I do?"
+
+The AI should understand the current step and respond accordingly.
+
+---
+
+FEATURE 06 — PERSONALIZED TASTE PROFILE
+
+Create a user preference system.
+
+During onboarding, allow users to configure:
+
+- Favorite cuisines.
+- Favorite ingredients.
+- Disliked ingredients.
+- Allergies.
+- Dietary restrictions.
+- Cooking skill.
+- Preferred cooking time.
+- Budget range.
+- Number of servings.
+
+Example cuisine categories:
+
+- Egyptian.
+- Mediterranean.
+- Italian.
+- Asian.
+- Indian.
+- Mexican.
+- American.
+- French.
+
+Learning System
+
+Learn from user interactions:
+
+- Saved recipes.
+- Rejected recommendations.
+- Previously prepared recipes.
+- Recipe ratings.
+- Preferred cooking times.
+
+Improve future recommendations based on this feedback.
+
+Users must be able to edit or reset their preferences.
+
+Allergy information must be treated as a strict exclusion constraint, not merely a recommendation preference.
+
+---
+
+FEATURE 07 — SMART SHOPPING LIST
+
+Automatically create shopping lists based on missing ingredients.
+
+Requirements:
+
+- Add missing ingredients from recipes.
+- Combine duplicate ingredients.
+- Adjust quantities according to serving count.
+- Organize by category.
+- Allow manual entries.
+- Mark items as purchased.
+- Remove completed items.
+- Persist shopping lists.
+
+Example:
+
+Recipe: Chicken Alfredo.
+
+Shopping list:
+
+- Parmesan cheese.
+- Fresh parsley.
+
+Allow users to move purchased ingredients into their inventory.
+
+Do not automatically assume a purchase occurred without user confirmation.
+
+---
+
+FEATURE 08 — WEEKLY MEAL PLANNER
+
+Create a weekly meal planning system.
+
+Users should be able to plan:
+
+- Breakfast.
+- Lunch.
+- Dinner.
+- Snacks.
+
+Requirements
+
+- Weekly calendar.
+- Drag-and-drop where practical.
+- Recipe assignment.
+- Serving adjustments.
+- Meal replacement.
+- Automatic shopping list generation.
+- Inventory-aware recommendations.
+
+The planner should prioritize existing ingredients and minimize unnecessary purchases.
+
+---
+
+FEATURE 09 — NUTRITION ANALYSIS
+
+Provide nutritional information for recipes.
+
+Display:
+
+- Calories.
+- Protein.
+- Carbohydrates.
+- Fat.
+- Fiber.
+- Sugar.
+- Sodium when available.
+
+Allow users to adjust serving counts.
+
+Nutrition values must scale according to serving count.
+
+Important:
+
+Nutritional values are estimates unless calculated from verified ingredient quantities and reliable nutritional databases.
+
+Do not present estimates as laboratory-verified measurements.
+
+---
+
+4. WEBSITE STRUCTURE
+
+Build the following pages.
+
+1. Homepage
+
+URL: /
+
+Sections:
+
+- Navigation bar.
+- Hero section.
+- Daily Recipe.
+- Smart Fridge preview.
+- What Can I Cook?
+- Popular Recipes.
+- Personalized Recommendations.
+- How ZESTA Works.
+- Footer.
+
+The homepage must immediately communicate the platform's main value.
+
+Primary CTA:
+
+"Discover What You Can Cook"
+
+Secondary CTA:
+
+"Scan My Fridge"
+
+2. Discover Recipes
+
+URL: /recipes
+
+Features:
+
+- Search.
+- Cuisine filters.
+- Meal type filters.
+- Cooking time filters.
+- Difficulty filters.
+- Dietary filters.
+- Ingredient filters.
+- Recipe cards.
+- Sorting.
+- Pagination or infinite scrolling.
+
+3. Recipe Details
+
+URL: /recipes/[slug]
+
+Display:
+
+- Recipe photography.
+- Title.
+- Description.
+- Ingredients.
+- Ingredient availability.
+- Missing ingredients.
+- Substitutions.
+- Preparation instructions.
+- Cooking time.
+- Difficulty.
+- Nutrition.
+- Serving selector.
+- Favorite button.
+- Start Cooking button.
+
+4. Smart Fridge
+
+URL: /fridge
+
+Display:
+
+- Ingredient inventory.
+- Camera scanner.
+- Upload interface.
+- Manual ingredient entry.
+- Storage locations.
+- Expiration tracking.
+- Inventory filters.
+
+5. What Can I Cook?
+
+URL: /cook-with-ingredients
+
+Display:
+
+- Available ingredients.
+- Matching recipes.
+- Matching percentages.
+- Missing ingredients.
+- Substitution suggestions.
+- AI-generated suggestions.
+
+6. AI Chef
+
+URL: /ai-chef
+
+Create a conversational interface with contextual recipe assistance.
+
+7. Cooking Mode
+
+URL: /cooking/[recipe-id]
+
+Distraction-free step-by-step cooking interface.
+
+8. Meal Planner
+
+URL: /meal-planner
+
+Weekly meal calendar.
+
+9. Shopping List
+
+URL: /shopping-list
+
+Interactive grocery list.
+
+10. Favorites
+
+URL: /favorites
+
+Saved recipes.
+
+11. Profile & Settings
+
+URL: /settings
+
+Manage:
+
+- Personal profile.
+- Language.
+- Appearance.
+- Preferences.
+- Allergies.
+- Dietary restrictions.
+- Units.
+- Notifications.
+- Account security.
+- Privacy.
+- Data export.
+- Account deletion.
+
+---
+
+5. UI/UX DESIGN SYSTEM
+
+Design Direction
+
+ZESTA should look like a premium modern food-tech product.
+
+Visual inspiration:
+
+- Modern editorial food magazines.
+- Premium cooking applications.
+- Minimalist SaaS dashboards.
+- Contemporary lifestyle brands.
+
+Avoid generic AI-generated dashboard aesthetics.
+
+Color Palette
+
+Primary background:
+Warm Ivory — #FAF8F3
+
+Secondary background:
+Soft Cream — #F1EDE4
+
+Primary text:
+Deep Charcoal — #262722
+
+Primary accent:
+Terracotta — #D97757
+
+Secondary accent:
+Olive Green — #87916C
+
+Muted text:
+#77766F
+
+Borders:
+#E8E3DA
+
+Use colors consistently.
+
+Do not overuse accent colors.
+
+Typography
+
+Use a modern, highly readable typography system.
+
+English:
+
+- Inter or Manrope.
+
+Arabic:
+
+- IBM Plex Sans Arabic or Noto Sans Arabic.
+
+Use proper Arabic font rendering and line height.
+
+Visual Style
+
+- Generous whitespace.
+- Rounded cards.
+- Subtle shadows.
+- High-quality food photography.
+- Clear visual hierarchy.
+- Smooth but restrained animations.
+- Consistent spacing.
+- Beautiful empty states.
+- Clear loading states.
+- Helpful error states.
+
+Responsive Design
+
+The website must work properly on:
+
+- Mobile phones.
+- Tablets.
+- Laptops.
+- Desktop screens.
+
+Use mobile-first design principles.
+
+On mobile:
+
+- Simplified navigation.
+- Accessible touch targets.
+- Comfortable ingredient management.
+- Full-screen cooking mode.
+- Camera-friendly interfaces.
+
+Do not simply shrink the desktop interface.
+
+RTL and LTR
+
+Implement complete bilingual support.
+
+Arabic:
+
+- RTL layout.
+- Correct navigation direction.
+- Proper Arabic typography.
+- Localized dates and numbers where appropriate.
+
+English:
+
+- LTR layout.
+- Appropriate typography.
+- Localized dates and units.
+
+Changing language must update the entire interface, not just a few labels.
+
+Persist the user's language preference.
+
+---
+
+6. TECHNICAL ARCHITECTURE
+
+Use a modern, maintainable architecture.
+
+Frontend
+
+Recommended stack:
+
+- Next.js.
+- React.
+- TypeScript.
+- Tailwind CSS.
+- shadcn/ui.
+- Lucide icons.
+- React Hook Form.
+- Zod.
+
+Requirements:
+
+- Server-side rendering where beneficial.
+- Reusable components.
+- Strong TypeScript typing.
+- Form validation.
+- Accessible interactions.
+- Proper loading and error states.
+
+Backend
+
+Recommended:
+
+- Next.js server-side functionality.
+- Supabase.
+- PostgreSQL.
+- Supabase Authentication.
+- Supabase Storage.
+
+Implement proper authorization.
+
+Never expose service-role keys or private API credentials in frontend code.
+
+AI Architecture
+
+Create a dedicated AI service layer.
+
+Keep AI provider integration separate from application business logic.
+
+Required capabilities:
+
+1. Recipe generation.
+2. Ingredient recognition.
+3. Recipe matching.
+4. Ingredient substitutions.
+5. Cooking assistance.
+6. Personalized recommendations.
+7. Nutrition estimation.
+
+Use structured JSON responses validated against application schemas.
+
+Implement:
+
+- Request validation.
+- Response validation.
+- Error handling.
+- Timeouts.
+- Rate limiting.
+- Retry policies.
+- Token and cost monitoring.
+- Graceful fallbacks.
+
+Never assume AI output is correct simply because it is valid JSON.
+
+Implement domain-level validation for recipes, quantities, instructions, allergies, and ingredient compatibility.
+
+Image Processing
+
+Use secure image uploads.
+
+Requirements:
+
+- File type validation.
+- File size limits.
+- Image compression.
+- Upload progress.
+- Error recovery.
+- Temporary file handling.
+- Access-controlled storage.
+
+Do not retain unnecessary refrigerator photographs indefinitely.
+
+---
+
+7. DATABASE DESIGN
+
+Design a normalized PostgreSQL database.
+
+Suggested tables:
+
+profiles
+
+- id
+- display_name
+- avatar_url
+- preferred_language
+- timezone
+- measurement_system
+- created_at
+- updated_at
+
+user_preferences
+
+- id
+- user_id
+- cuisines
+- favorite_ingredients
+- disliked_ingredients
+- allergies
+- dietary_restrictions
+- cooking_skill
+- budget_preference
+- preferred_cooking_time
+
+ingredients
+
+- id
+- name
+- localized_names
+- category
+- default_unit
+
+user_inventory
+
+- id
+- user_id
+- ingredient_id
+- custom_name
+- quantity
+- unit
+- storage_location
+- purchase_date
+- expiration_date
+- notes
+- created_at
+- updated_at
+
+recipes
+
+- id
+- title
+- slug
+- description
+- cuisine
+- meal_type
+- difficulty
+- preparation_time
+- cooking_time
+- servings
+- image_url
+- ingredients
+- instructions
+- nutrition
+- source_type
+- created_at
+
+daily_recommendations
+
+- id
+- user_id
+- recipe_id
+- recommendation_date
+- timezone
+- created_at
+
+favorites
+
+- id
+- user_id
+- recipe_id
+- created_at
+
+cooking_sessions
+
+- id
+- user_id
+- recipe_id
+- current_step
+- completed_steps
+- started_at
+- completed_at
+
+shopping_lists
+
+- id
+- user_id
+- name
+- created_at
+- updated_at
+
+shopping_list_items
+
+- id
+- shopping_list_id
+- ingredient_name
+- quantity
+- unit
+- category
+- purchased
+
+meal_plans
+
+- id
+- user_id
+- plan_date
+- meal_type
+- recipe_id
+- servings
+
+user_recipe_feedback
+
+- id
+- user_id
+- recipe_id
+- rating
+- feedback_type
+- created_at
+
+Adapt the schema where necessary.
+
+Use foreign keys, indexes, constraints, migrations, and Row Level Security.
+
+Users must never access another user's private inventory, preferences, shopping lists, or cooking sessions.
+
+---
+
+8. AI RECIPE GENERATION ENGINE
+
+Create a robust recipe generation pipeline.
+
+When generating a recipe, require structured output containing:
+
+- Recipe name.
+- Description.
+- Cuisine.
+- Meal type.
+- Servings.
+- Preparation time.
+- Cooking time.
+- Difficulty.
+- Ingredients.
+- Ingredient quantities.
+- Ingredient units.
+- Cooking steps.
+- Step durations.
+- Equipment.
+- Substitutions.
+- Nutrition estimates.
+- Allergens.
+- Food-safety notes.
+
+Recipe Validation
+
+Before displaying generated recipes:
+
+1. Validate the response schema.
+2. Check that all required fields exist.
+3. Check ingredient quantities.
+4. Check cooking instructions.
+5. Check serving consistency.
+6. Check dietary restrictions.
+7. Check allergy conflicts.
+8. Check cooking time plausibility.
+9. Reject incomplete or contradictory recipes.
+
+Never fabricate external sources, ratings, or user reviews.
+
+Clearly distinguish AI-generated recipes from curated or externally sourced recipes.
+
+---
+
+9. AUTHENTICATION & USER EXPERIENCE
+
+Support:
+
+- Email registration.
+- Email login.
+- Password reset.
+- Secure sessions.
+- Logout.
+- Account deletion.
+
+Allow limited public browsing without registration.
+
+Require authentication for personal features such as:
+
+- Inventory persistence.
+- Favorites.
+- Meal plans.
+- Shopping lists.
+- Personal preferences.
+- Saved cooking progress.
+
+Make onboarding short and useful.
+
+Do not force users to complete a long questionnaire before using the product.
+
+Allow users to skip optional preferences and configure them later.
+
+---
+
+10. PERFORMANCE & SECURITY
+
+Performance
+
+Target:
+
+- Fast initial page loading.
+- Optimized image delivery.
+- Lazy loading.
+- Efficient database queries.
+- Minimal unnecessary client-side JavaScript.
+- Responsive interactions.
+- Good Core Web Vitals.
+
+Avoid loading the entire recipe catalog on the homepage.
+
+Security
+
+Implement:
+
+- Server-side authorization.
+- Row Level Security.
+- Secure environment variables.
+- Input sanitization.
+- API rate limiting.
+- Upload validation.
+- CSRF protection where applicable.
+- Secure authentication.
+- Safe error handling.
+- Dependency auditing.
+
+Never trust client-side authorization.
+
+Never place API secrets in public environment variables.
+
+Never log sensitive user information unnecessarily.
+
+---
+
+11. REQUIRED DEVELOPMENT WORKFLOW
+
+You must work autonomously through the following phases.
+
+PHASE 0 — PROJECT DISCOVERY
+
+Before implementation:
+
+1. Inspect the existing project.
+2. Identify the framework and current architecture.
+3. Inspect existing files.
+4. Identify available tools and dependencies.
+5. Identify available AI integrations.
+6. Identify missing environment variables.
+7. Produce a concise implementation plan.
+
+Do not destroy existing work.
+
+Do not overwrite project configuration without understanding its purpose.
+
+PHASE 1 — FOUNDATION
+
+Implement:
+
+- Project architecture.
+- Design system.
+- Typography.
+- Color tokens.
+- Responsive layout.
+- Navigation.
+- Shared components.
+- Localization infrastructure.
+
+Verify the foundation before proceeding.
+
+PHASE 2 — DATABASE & AUTHENTICATION
+
+Implement:
+
+- Database schema.
+- Migrations.
+- Authentication.
+- User profiles.
+- Row Level Security.
+- Data access layer.
+
+Test authorization and data isolation.
+
+PHASE 3 — CORE EXPERIENCE
+
+Implement:
+
+- Homepage.
+- Recipe discovery.
+- Recipe details.
+- Favorites.
+- Recipe search.
+- Responsive navigation.
+
+Use real data or clearly labeled seed data.
+
+Do not leave important buttons decorative.
+
+PHASE 4 — SMART FRIDGE
+
+Implement:
+
+- Manual ingredient management.
+- Image uploads.
+- AI ingredient recognition.
+- Detection confirmation.
+- Inventory management.
+- Expiration tracking.
+
+Test uncertain detections and failed uploads.
+
+PHASE 5 — AI COOKING INTELLIGENCE
+
+Implement:
+
+- AI recipe generation.
+- Ingredient matching.
+- Substitutions.
+- Personalized recommendations.
+- AI Chef conversation.
+
+Verify structured AI outputs and error handling.
+
+PHASE 6 — COOKING EXPERIENCE
+
+Implement:
+
+- Cooking Mode.
+- Step navigation.
+- Multiple timers.
+- Progress persistence.
+- Context-aware AI assistance.
+
+Verify that timers and cooking progress behave correctly.
+
+PHASE 7 — PLANNING & NUTRITION
+
+Implement:
+
+- Weekly meal planner.
+- Shopping lists.
+- Serving adjustments.
+- Nutrition calculations.
+- Recipe feedback.
+
+PHASE 8 — COMPLETE QA
+
+Perform a full integration audit.
+
+Test all major workflows.
+
+Check:
+
+- Desktop layouts.
+- Tablet layouts.
+- Mobile layouts.
+- Arabic RTL.
+- English LTR.
+- Authentication.
+- Database operations.
+- AI integrations.
+- Camera permissions.
+- Image uploads.
+- Recipe matching.
+- Cooking timers.
+- Shopping lists.
+- Meal planning.
+- Security.
+- Accessibility.
+- Performance.
+
+Fix discovered issues.
+
+Do not report a test as passed unless it actually ran successfully.
+
+PHASE 9 — FINAL ACCEPTANCE
+
+The project is complete only when:
+
+- All core pages work.
+- Main workflows work end-to-end.
+- Database persistence works.
+- Authentication works.
+- AI integrations work with valid credentials.
+- Mobile and tablet layouts work.
+- Arabic and English work.
+- Security checks pass.
+- Critical bugs are resolved.
+- Build succeeds.
+- Automated tests pass.
+
+Produce a final report with:
+
+1. Implemented features.
+2. Completed pages.
+3. Architecture overview.
+4. Database structure.
+5. AI integrations.
+6. Test results.
+7. Security findings.
+8. Known limitations.
+9. Required environment variables.
+10. Deployment instructions.
+
+Clearly separate completed functionality from features blocked by missing credentials or external services.
+
+---
+
+12. ERROR HANDLING & FALLBACKS
+
+The application must remain usable when an external AI service fails.
+
+Examples:
+
+If AI image recognition fails:
+
+- Allow manual ingredient entry.
+
+If AI recipe generation fails:
+
+- Show existing curated recipes.
+
+If the internet connection is interrupted:
+
+- Preserve unsaved user input where possible.
+- Provide clear recovery options.
+
+If a recipe cannot be generated:
+
+- Explain the issue.
+- Allow retrying.
+
+If an image is unclear:
+
+- Request another image or manual confirmation.
+
+Never display fake AI results as real results.
+
+Never silently discard user data.
+
+---
+
+13. CONTENT & INITIAL DATA
+
+The platform should not launch with an empty experience.
+
+Create a curated initial recipe dataset.
+
+Prioritize:
+
+- Egyptian cuisine.
+- Mediterranean cuisine.
+- Italian cuisine.
+- Asian cuisine.
+- Everyday home cooking.
+- Budget-friendly meals.
+- Quick recipes.
+- Healthy meal options.
+
+Include realistic ingredients, quantities, and cooking instructions.
+
+Create useful ingredient categories:
+
+- Vegetables.
+- Fruits.
+- Meat.
+- Poultry.
+- Seafood.
+- Dairy.
+- Grains.
+- Legumes.
+- Spices.
+- Oils.
+- Sauces.
+- Baking ingredients.
+
+Support localized ingredient names in Arabic and English.
+
+Avoid fake ratings and fabricated user reviews.
+
+---
+
+14. PRODUCT QUALITY RULES
+
+These rules are mandatory.
+
+1. Never build a feature that only looks functional.
+2. Never use fake buttons.
+3. Never hardcode user-specific information.
+4. Never expose private credentials.
+5. Never generate recipes without validating their structure.
+6. Never silently add uncertain ingredients.
+7. Never ignore allergies.
+8. Never sacrifice mobile usability.
+9. Never break existing functionality while implementing new features.
+10. Never leave critical errors unresolved.
+11. Never claim deployment succeeded without deployment evidence.
+12. Never replace real backend functionality with temporary frontend simulations in the final implementation.
+
+Temporary mocks are acceptable during isolated development, but they must be clearly identified and replaced before final acceptance.
+
+---
+
+15. DESIGN QUALITY GATE
+
+Before declaring the UI complete, perform a visual audit.
+
+Evaluate:
+
+- Visual hierarchy.
+- Typography.
+- Spacing.
+- Color consistency.
+- Image quality.
+- Component consistency.
+- Navigation clarity.
+- Empty states.
+- Error states.
+- Mobile usability.
+- Tablet usability.
+- RTL rendering.
+- Accessibility.
+
+Compare all major screens against the intended design direction.
+
+Remove:
+
+- Generic placeholder content.
+- Inconsistent icons.
+- Unnecessary gradients.
+- Excessive animations.
+- Random border radii.
+- Crowded layouts.
+- Unprofessional stock imagery.
+- Unnecessary decorative elements.
+
+Every page should feel like part of the same premium product.
+
+---
+
+16. DEFINITION OF DONE
+
+ZESTA is not complete because the homepage looks attractive.
+
+It is complete when a real user can:
+
+1. Create an account.
+2. Set their cooking preferences.
+3. Add ingredients manually.
+4. Scan their refrigerator.
+5. Confirm detected ingredients.
+6. View their inventory.
+7. Discover the daily recipe.
+8. Ask what they can cook.
+9. Receive accurate ingredient-based recommendations.
+10. See missing ingredients and substitutions.
+11. Generate a valid recipe.
+12. Ask the AI Chef questions.
+13. Follow cooking instructions step by step.
+14. Use multiple cooking timers.
+15. Save favorite recipes.
+16. Create a shopping list.
+17. Plan weekly meals.
+18. Access the application in Arabic or English.
+19. Use the application comfortably on a mobile phone or tablet.
+20. Return later and find their personal data and progress intact.
+
+---
+
+17. FINAL EXECUTION DIRECTIVE
+
+You are responsible for delivering the complete ZESTA application.
+
+Work independently.
+
+Do not stop after creating the homepage.
+
+Do not stop after designing the UI.
+
+Do not stop after implementing the frontend.
+
+Do not stop when the application merely builds.
+
+Continue through implementation, integration, testing, debugging, and final verification.
+
+Make sound technical decisions.
+
+Prioritize the core user experience:
+
+Smart Fridge → Ingredient Analysis → Recipe Matching → AI Cooking Assistant → Finished Meal.
+
+Keep the architecture maintainable.
+
+Keep the interface beautiful.
+
+Keep the AI honest.
+
+Keep the cooking instructions practical.
+
+If an external dependency, API key, or service prevents completion, implement everything possible around that limitation, document it precisely, and never pretend the blocked functionality works.
+
+Do not deploy to a paid service, incur charges, or publish private user data without explicit authorization.
+
+At the end, provide an honest production-readiness report and exact instructions for running and deploying the application.
+
+Your objective is not to produce a demonstration of ZESTA. Your objective is to deliver ZESTA as a working product.
+
+END OF MASTER PROMPT

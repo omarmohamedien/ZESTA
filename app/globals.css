@@ -1,0 +1,51 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    background-color: #FAF8F3;
+    color: #262722;
+    scroll-behavior: smooth;
+  }
+
+  html.dark {
+    background-color: #161714;
+    color: #F4F1EA;
+  }
+
+  body {
+    font-family: var(--font-sans), "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+    background-color: #FAF8F3;
+    color: #262722;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html.dark body {
+    background-color: #161714;
+    color: #F4F1EA;
+  }
+
+  html[dir="rtl"] body {
+    font-family: var(--font-arabic), var(--font-sans), system-ui, sans-serif;
+    line-height: 1.75;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display), var(--font-arabic), Georgia, serif;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}

@@ -1,0 +1,7 @@
+allowBuilds:
+  '@firebase/util': set this to true or false
+  '@tailwindcss/oxide': set this to true or false
+  esbuild: set this to true or false
+  protobufjs: set this to true or false
+minimumReleaseAgeExclude:
+  - '@google/genai@3.10.0'

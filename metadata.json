@@ -1,0 +1,6 @@
+{
+  "name": "ZESTA — Your Kitchen. Your Chef. Your Way.",
+  "description": "ZESTA is a bilingual AI-powered personal cooking and recipe platform with Smart Fridge ingredient tracking, AI Fridge Scanner, ingredient-based recipe matching, step-by-step cooking mode with persistent timers, weekly meal planning, smart shopping lists, and nutrition analysis.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
