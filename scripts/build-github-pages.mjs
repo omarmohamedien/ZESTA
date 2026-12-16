@@ -12,7 +12,11 @@ async function build() {
     await new Promise((resolve, reject) => {
       const child = spawn('npm', ['run', 'build'], {
         stdio: 'inherit',
-        env: { ...process.env, GITHUB_PAGES: 'true' },
+        env: {
+          ...process.env,
+          GITHUB_PAGES: 'true',
+          NEXT_PUBLIC_GITHUB_PAGES: 'true',
+        },
       });
       child.on('error', reject);
       child.on('exit', (code) => {

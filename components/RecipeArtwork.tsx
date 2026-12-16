@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { Utensils } from 'lucide-react';
+import { publicAssetPath } from '@/lib/utils';
 
 interface RecipeArtworkProps {
   imageUrl: string | null;
@@ -27,7 +28,7 @@ export function RecipeArtwork({
     return (
       <div className={`relative overflow-hidden bg-[#F1EDE4] dark:bg-[#23241F] ${className}`}>
         <Image
-          src={imageUrl}
+          src={publicAssetPath(imageUrl)}
           alt={title}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"

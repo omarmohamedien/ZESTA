@@ -1,6 +1,7 @@
 import type { InventoryItem, Recipe } from './types';
+import { publicAssetPath } from './utils';
 
-export const HERO_IMAGE_PATH = '/images/hero_zesta_kitchen_1797411316019.jpg';
+export const HERO_IMAGE_PATH = publicAssetPath('/images/hero_zesta_kitchen_1797411316019.jpg');
 
 export const STARTER_INVENTORY: InventoryItem[] = [
   {

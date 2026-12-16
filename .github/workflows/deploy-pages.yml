@@ -37,6 +37,7 @@ jobs:
         run: npm run build:pages
         env:
           GITHUB_PAGES: true
+          NEXT_PUBLIC_GITHUB_PAGES: true
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
