@@ -2,6 +2,13 @@
 @import "tw-animate-css";
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  --font-sans: "Manrope";
+  --font-display: "Fraunces";
+  --font-arabic: "IBM Plex Sans Arabic";
+  --font-mono: "JetBrains Mono";
+}
+
 @layer base {
   html {
     background-color: #FAF8F3;

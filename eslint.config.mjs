@@ -5,7 +5,7 @@ const eslintConfig = [
   ...nextVitals,
   ...nextTs,
   {
-    ignores: [".next/**", ".playwright-cli/**", "out/**", "build/**", "next-env.d.ts"],
+    ignores: ["_next/**", ".next/**", ".playwright-cli/**", "out/**", "build/**", "next-env.d.ts"],
   },
   {
     rules: {

@@ -1,7 +1,13 @@
 import type { NextConfig } from 'next';
 
+const isGitHubPages = process.env.GITHUB_PAGES === 'true';
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  output: isGitHubPages ? 'export' : 'standalone',
+  trailingSlash: isGitHubPages ? true : undefined,
+  basePath: isGitHubPages ? '/ZESTA' : undefined,
+  assetPrefix: isGitHubPages ? '/ZESTA' : undefined,
   eslint: {
     ignoreDuringBuilds: true,
   },
@@ -18,7 +24,6 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  output: 'standalone',
   transpilePackages: ['motion'],
   webpack: (config, { dev }) => {
     if (dev && process.env.DISABLE_HMR === 'true') {
